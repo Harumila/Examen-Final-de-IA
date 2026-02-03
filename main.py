@@ -1,8 +1,8 @@
 from langchain_ollama import OllamaLLM
 from langchain_community.tools import DuckDuckGoSearchRun
 from langchain_google_community import GmailToolKit
-from langchain_community.gmail.utils import build_gmail_service
-from langchain_community.gmail._utils import get_google_credentials
+from langchain_community.gmail.utils import build_gmail_service # type: ignore
+from langchain_community.gmail._utils import get_google_credentials # type: ignore
 
 def main():
     #inicializa el modelo
@@ -33,7 +33,7 @@ def main():
     search_query = pregunta
     search_results = search_tool.run(search_query)
 
-    #usa el llm para brindar un rresumen sobre la buysqueda
+    #usa el llm para brindar un rresumen sobre la busqueda
     prompt_resumen =f"resume la siguiente busqueda de {search_results}:\n\n{search_results}"
     resumen = llm.invoke(prompt_resumen)
     print(resumen)
